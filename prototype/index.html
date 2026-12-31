@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Yaralma : prototype du design premium</title>
+<style>
+@font-face{font-family:Fr;src:url("fraunces.woff2") format("woff2-variations");font-weight:100 900}
+@font-face{font-family:Atk;src:url("atkinson.woff2") format("woff2-variations");font-weight:200 800}
+:root{
+  --nuit:#16110e;     /* le fond sombre premium */
+  --nuit2:#241b16;
+  --ivoire:#faf6ee;   /* fond clair */
+  --sable:#f1eadd;    /* choisi */
+  --encre:#16110e;
+  --doux:#7a6e64;
+  --filet:#e8e0d2;
+  --or:#c8a14e;       /* accent unique, l'or des cornes */
+  --or-clair:#e9d3a0;
+  --vert:#1f7a4a;
+  --img:"../photos/libres/";
+}
+*{box-sizing:border-box;margin:0}
+body{background:#cfc6b8;font-family:Atk,sans-serif;color:var(--encre);padding:48px}
+.titre-planche{font-family:Fr;font-weight:600;font-size:40px;letter-spacing:-.5px}
+.sous-planche{color:#4a413b;margin:6px 0 36px;font-size:17px;max-width:1100px}
+h2.groupe{font-family:Fr;font-weight:600;font-size:26px;margin:0 0 18px;color:#2b221c}
+.rang{display:flex;gap:40px;flex-wrap:wrap;margin-bottom:56px}
+.bloc{width:390px}
+.leg{font-weight:700;font-size:15px;margin:0 0 10px;color:#3b322c}.leg span{font-weight:400;color:#6b6058}
+.tel{width:390px;height:844px;background:var(--ivoire);border-radius:44px;overflow:hidden;position:relative;box-shadow:0 30px 60px -20px rgba(22,17,14,.45),0 0 0 10px #16110e;display:flex;flex-direction:column}
+.statut{height:44px;flex:none;display:flex;justify-content:space-between;align-items:center;padding:0 30px;font-weight:700;font-size:15px}
+.haut{height:52px;display:flex;align-items:center;gap:14px;padding:0 22px;flex:none}
+.haut .t{font-family:Fr;font-weight:600;font-size:19px}
+.rond{width:40px;height:40px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 3px rgba(22,17,14,.12);flex:none}
+.prog{display:flex;gap:6px;padding:4px 22px 6px;flex:none}.prog i{flex:1;height:3px;border-radius:2px;background:var(--filet)}.prog i.ok{background:var(--encre)}
+.etape{padding:0 22px;font-size:13px;color:var(--doux);font-weight:700;letter-spacing:.02em}
+.corps{flex:1;overflow:hidden;padding:10px 22px}
+.bas{flex:none;padding:14px 22px 30px}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;height:60px;border-radius:30px;background:var(--nuit);color:#faf6ee;font-weight:700;font-size:18px;width:100%;box-shadow:0 10px 20px -8px rgba(22,17,14,.5)}
+.btn.or{background:var(--or);color:var(--nuit)}
+.btn.contour{background:transparent;color:var(--encre);border:1.5px solid var(--encre);box-shadow:none}
+.lien{color:var(--doux);font-size:14px;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#c9bfb3}
+h1{font-family:Fr;font-weight:600;font-size:30px;line-height:1.1;letter-spacing:-.4px;margin:14px 0 22px}
+.montant{font-family:Fr;font-weight:600;font-size:44px;letter-spacing:-1px;line-height:1}
+.montant small{font-family:Atk;font-size:16px;font-weight:600;letter-spacing:0;color:var(--doux)}
+.doux{color:var(--doux);font-size:15px}
+.liste{background:#fff;border-radius:20px;padding:2px 18px;box-shadow:0 1px 2px rgba(22,17,14,.06)}
+.ligne{display:flex;justify-content:space-between;align-items:center;padding:16px 0;border-bottom:1px solid var(--filet);font-size:16px}
+.ligne:last-child{border:0}
+.chev{color:#b5aa9e}
+.choix{background:#fff;border-radius:18px;padding:18px 20px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;font-size:17px;box-shadow:0 1px 2px rgba(22,17,14,.06);border:2px solid transparent}
+.choix b{font-family:Fr;font-weight:600;font-size:22px}
+.choix.on{border-color:var(--encre);background:var(--sable)}
+.radio{width:22px;height:22px;border-radius:50%;border:2px solid #c9bfb3;display:inline-block;vertical-align:middle;margin-right:12px}
+.on .radio{border:7px solid var(--encre)}
+svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.verif{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:700;color:var(--vert)}
+.boucle{display:inline-block;background:#f4c20d;font-weight:800;font-size:12px;padding:4px 8px;border-radius:6px;letter-spacing:.03em}
+.champ{background:#fff;border-radius:16px;height:60px;display:flex;align-items:center;padding:0 18px;font-size:19px;box-shadow:inset 0 0 0 1.5px var(--filet);margin:8px 0 18px}
+.champ.actif{box-shadow:inset 0 0 0 2px var(--encre)}
+.lab{font-weight:700;font-size:15px}
+.code{display:flex;gap:8px;margin:8px 0 18px}.code i{flex:1;height:62px;border-radius:14px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--filet);display:flex;align-items:center;justify-content:center;font-style:normal;font-family:Fr;font-size:28px;font-weight:600}
+.code i.actif{box-shadow:inset 0 0 0 2px var(--encre)}
+.onglets{flex:none;height:84px;display:flex;background:#fff;border-top:1px solid var(--filet);padding:8px 10px 20px}
+.onglets a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:12px;color:#9a8f84;font-weight:700}
+.onglets a.on{color:var(--encre)}
+.onglets a.on .ic{background:var(--sable)}
+.onglets .ic{width:56px;height:30px;border-radius:15px;display:flex;align-items:center;justify-content:center}
+/* sombre */
+.sombre{background:var(--nuit);color:#faf6ee}
+.sombre .doux{color:#b3a79b}
+.carte-nuit{background:linear-gradient(160deg,#2b211b,#16110e);color:#faf6ee;border-radius:24px;padding:22px;position:relative;overflow:hidden}
+.carte-nuit .doux{color:#b8ab9d}
+.carte-nuit:after{content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;border:1px solid rgba(200,161,78,.35)}
+.tache{display:flex;gap:14px;align-items:center;background:#fff;border-radius:20px;padding:12px;margin-bottom:10px;box-shadow:0 1px 2px rgba(22,17,14,.06)}
+.tache .mini{width:68px;height:68px;border-radius:14px;background:#c9b9a0 center/cover;flex:none}
+.tache .txt{flex:1}.tache b{display:block;font-size:17px}.tache .txt span{font-size:14px;color:var(--doux)}
+.tache .act{height:52px;min-width:52px;padding:0 18px;border-radius:26px;background:var(--nuit);color:#faf6ee;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:16px}
+.ecoute{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:20px;background:var(--sable);font-weight:700;font-size:14px;margin-left:auto}
+.grille2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.img{border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 1px 2px rgba(22,17,14,.06);border:3px solid transparent}
+.img div{height:120px;background:#c9b9a0 center/cover}
+.img p{padding:10px;font-weight:700;text-align:center;font-size:16px}
+.img.on{border-color:var(--encre)}
+.pave{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}.pave i{height:60px;border-radius:16px;background:#fff;display:flex;align-items:center;justify-content:center;font-style:normal;font-family:Fr;font-size:26px;font-weight:600;box-shadow:0 1px 2px rgba(22,17,14,.06)}
+.puce-or{display:inline-flex;align-items:center;gap:6px;background:rgba(200,161,78,.16);color:#8a6a24;font-weight:700;font-size:13px;padding:6px 12px;border-radius:14px}
+.etapes div{display:flex;gap:14px;align-items:center;padding:12px 0;font-size:17px}
+.etapes .n{width:32px;height:32px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 2px var(--filet);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;flex:none}
+.etapes .ok .n{background:var(--vert);box-shadow:none;color:#fff}
+.etapes .cur .n{background:var(--nuit);box-shadow:none;color:#fff}
+.etapes .cur{font-weight:700}
+.etapes .ok{color:var(--doux)}
+
+body{padding:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;background:#cfc6b8}
+.barre{width:100%;max-width:980px;padding:22px 20px 8px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.barre h1{font-family:Fr;font-weight:600;font-size:24px;margin:0 16px 0 0;letter-spacing:0}
+.barre button{font:inherit;font-weight:700;font-size:14px;height:40px;padding:0 16px;border-radius:20px;border:0;background:#fffaf0;color:#16110e;cursor:pointer}
+.barre button.on{background:#16110e;color:#faf6ee}
+.scene{display:flex;align-items:center;gap:28px;padding:16px 0 30px}
+.fleche{width:52px;height:52px;border-radius:50%;border:0;background:#fffaf0;font-size:24px;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.12)}
+.info{font-size:14px;color:#4a413b;text-align:center;margin-top:-14px;padding-bottom:30px}
+.ecran{display:none}.ecran.vu{display:block}
+.tel [data-va],.tel .btn,.tel .act,.tel .choix,.tel .ligne,.tel .tache,.tel .img,.tel .carte-nuit,.tel .pave i,.tel .rond{cursor:pointer}
+.tel .btn:active,.tel .act:active{transform:scale(.98)}
+@media (max-width:520px){
+  .barre{padding:8px 10px;flex-wrap:nowrap;overflow-x:auto;gap:6px}.barre h1{display:none}.barre button{height:36px;padding:0 12px;flex:none}
+  .fleche{display:none}.scene{padding:0}
+  .tel{width:100vw;height:calc(100dvh - 52px);border-radius:0;box-shadow:none}.tel .statut{display:none}
+  .info{display:none}
+}
+</style></head><body>
+<div class="barre"><h1>Yaralma · prototype</h1>
+<button data-parcours="achat" class="on">Acheter</button><button data-parcours="compte">Mon compte</button><button data-parcours="eleveur">Éleveur</button><button data-parcours="livreur">Livreur</button></div>
+<div class="scene"><button class="fleche" id="prec" aria-label="Écran précédent">‹</button><div id="cadre"><section class="ecran" data-n="1" data-titre="1. Le mouton"><div class="tel">
+  <div style="height:470px;position:relative;background:url('../photos/libres/belier-bergerie-1.webp') center/cover;flex:none">
+    <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(22,17,14,.35) 0%,transparent 22%,transparent 50%,rgba(22,17,14,.85) 100%)"></div>
+    <div class="statut" style="position:relative;color:#fff"><span>9:41</span><span>●●●</span></div>
+    <div style="position:absolute;top:56px;left:22px" class="rond"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></div>
+    <div style="position:absolute;top:56px;right:22px" class="rond"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/></svg></div>
+    <div style="position:absolute;left:22px;right:22px;bottom:22px;color:#fff">
+      <span class="boucle" style="color:#16110e">YAR-27 · 0007</span>
+      <div style="font-family:Fr;font-weight:600;font-size:40px;letter-spacing:-.5px;margin-top:10px">Gaïndé</div>
+      <div style="font-size:15px;opacity:.85">Touabire · 13 mois · Thiès</div>
+    </div>
+    <div style="position:absolute;right:22px;bottom:26px;display:flex;gap:5px"><i style="width:18px;height:4px;border-radius:2px;background:#fff"></i><i style="width:6px;height:4px;border-radius:2px;background:#fff8"></i><i style="width:6px;height:4px;border-radius:2px;background:#fff8"></i></div>
+  </div>
+  <div class="corps" style="padding-top:20px">
+    <div class="montant">52 000 F <small>/ mois</small></div>
+    <p class="doux" style="margin-top:8px">4 mois · total 277 000 F · prêt en mai 2027</p>
+    <div style="display:flex;gap:8px;margin-top:16px">
+      <span class="verif" style="background:#e7f2ea;padding:7px 12px;border-radius:14px"><svg width="16" height="16" viewBox="0 0 24 24" style="stroke-width:2.5"><path d="M20 6L9 17l-5-5"/></svg>Éleveur vérifié</span>
+      <span class="puce-or"><svg width="15" height="15" viewBox="0 0 24 24"><path d="M23 7l-7 5 7 5z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>3 vidéos</span>
+    </div>
+  </div>
+  <div class="bas" style="display:flex;gap:12px">
+    <div class="btn contour" style="width:60px;flex:none;padding:0"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+    <div class="btn">Choisir Gaïndé</div>
+  </div>
+</div></section>
+<section class="ecran" data-n="2" data-titre="2. En combien de mois"><div class="tel">
+  <div class="statut"><span>9:41</span><span>●●●</span></div>
+  <div class="haut"><div class="rond"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></div><span class="t">Gaïndé</span></div>
+  <div class="prog"><i class="ok"></i><i></i><i></i><i></i></div>
+  <div class="corps">
+    <h1>En combien<br>de mois ?</h1>
+    <div class="choix"><span><span class="radio"></span>1 mois</span><b>193 900 F</b></div>
+    <div class="choix"><span><span class="radio"></span>2 mois</span><b>97 000 F</b></div>
+    <div class="choix"><span><span class="radio"></span>3 mois</span><b>69 500 F</b></div>
+    <div class="choix on"><span><span class="radio"></span><b style="font-family:Atk;font-size:17px">4 mois</b></span><b>52 000 F</b></div>
+    <div style="margin-top:20px;display:flex;justify-content:space-between"><span class="doux">Aujourd'hui</span><b>69 250 F</b></div>
+    <div style="margin-top:8px;display:flex;justify-content:space-between"><span class="doux">Total, sans surprise</span><b>277 000 F</b></div>
+  </div>
+  <div class="bas"><div class="btn">Continuer</div></section>
+<section class="ecran" data-n="3" data-titre="3. Le recevoir"><div class="tel">
+  <div class="statut"><span>9:41</span><span>●●●</span></div>
+  <div class="haut"><div class="rond"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></div><span class="t">Gaïndé</span></div>
+  <div class="prog"><i class="ok"></i><i class="ok"></i><i></i><i></i></div>
+  <div class="corps">
+    <h1>Comment le<br>recevoir ?</h1>
+    <div class="choix on" style="display:block"><div style="display:flex;align-items:center"><span class="radio"></span><b style="font-family:Atk;font-size:18px">Livré chez vous</b></div><p class="doux" style="margin:6px 0 0 34px">La veille de la Tabaski · prix selon le quartier</p></div>
+    <div class="choix" style="display:block"><div style="display:flex;align-items:center"><span class="radio"></span><b style="font-family:Atk;font-size:18px">Je viens le chercher</b></div><p class="doux" style="margin:6px 0 0 34px">À la bergerie, Thiès · gratuit</p></div>
+    <p class="lab" style="margin-top:22px">Quartier</p>
+    <div class="champ actif">Parcelles Assainies, Dakar</div>
+    <span class="lien">C'est pour un proche</span>
+  </div>
+  <div class="bas"><div class="btn">Continuer</div></section>
+<section class="ecran" data-n="4" data-titre="4. Vous"><div class="tel">
+  <div class="statut"><span>9:41</span><span>●●●</span></div>
+  <div class="haut"><div class="rond"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></div><span class="t">Gaïndé</span></div>
+  <div class="prog"><i class="ok"></i><i class="ok"></i><i class="ok"></i><i></i></div>
+  <div class="corps">
+    <h1>Votre numéro</h1>
+    <div class="champ">+221&nbsp;&nbsp;77 123 45 67</div>
+    <p class="lab">Code reçu sur WhatsApp</p>
+    <div class="code"><i>4</i><i>8</i><i>1</i><i class="actif"></i><i></i><i></i></div>
+    <p class="lab">Votre nom</p>
+    <div class="champ">Awa Ndiaye</div>
+  </div>
+  <div class="bas"><div class="btn">Continuer</div></section>
+<section class="ecran" data-n="5" data-titre="5. Payer"><div class="tel">
+  <div class="statut"><span>9:41</span><span>●●●</span></div>
+  <div class="haut"><div class="rond"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></div><span class="t">Gaïndé</span></div>
+  <div class="prog"><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i></div>
+  <div class="corps">
+    <div class="carte-nuit" style="margin-top:12px">
+      <p class="doux" style="font-size:14px">À payer aujourd'hui</p>
+      <div class="montant" style="margin-top:6px;color:#faf6ee">69 250 F</div>
+      <p class="doux" style="margin-top:10px">puis 52 000 F par mois, 4 fois</p>
+    </div>
+    <div class="liste" style="margin-top:14px">
+      <div class="ligne"><span>Gaïndé, livré à Dakar</span><span class="chev">›</span></div>
+      <div class="ligne"><span>Total 277 000 F</span><span class="chev">›</span></div>
+      <div class="ligne"><span>Options <span class="doux">aucune</span></span><span class="chev">›</span></div>
+    </div>
+    <div style="display:flex;gap:12px;align-items:center;margin-top:18px">
+      <div style="width:26px;height:26px;border-radius:8px;background:var(--nuit);display:flex;align-items:center;justify-content:center;flex:none"><svg width="16" height="16" viewBox="0 0 24 24" style="stroke:#fff;stroke-width:3"><path d="M20 6L9 17l-5-5"/></svg></div>
+      <p style="font-size:15px">Je paie jusqu'au bout. <span class="lien">Conditions</span></p>
+    </div>
+    <p style="font-size:13px;color:var(--doux);margin-top:12px">Désistement possible sous 7 jours ouvrés. <span class="lien" style="font-size:13px">Comment ?</span></p>
+  </div>
+  <div class="bas"><div class="btn or">Payer avec Wave</div><p class="doux" style="text-align:center;font-size:13px;margin-top:10px">Nom affiché dans Wave : YARALMA</p></div>
+</div></section>
+<section class="ecran" data-n="6" data-titre="6. Mon mouton"><div class="tel">
+  <div class="statut"><span>9:41</span><span>●●●</span></div>
+  <div class="corps" style="padding-top:4px">
+    <div style="border-radius:26px;overflow:hidden;position:relative;height:250px;background:url('../photos/libres/belier-bergerie-1.webp') center/cover">
+      <div style="position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(22,17,14,.85))"></div>
+      <div style="position:absolute;left:18px;bottom:16px;color:#fff"><div style="font-family:Fr;font-weight:600;font-size:30px">Gaïndé</div><div style="font-size:14px;opacity:.9">En forme · vidéo d'hier</div></div>
+      <div style="position:absolute;right:16px;bottom:16px;width:46px;height:46px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" style="fill:#16110e;stroke:none"><path d="M7 4l13 8-13 8z"/></svg></div>
+    </div>
+    <div style="background:#fff;border-radius:22px;padding:18px;margin-top:12px;box-shadow:0 1px 2px rgba(22,17,14,.06)">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end">
+        <div><p class="doux" style="font-size:14px">Prochain · 5 février</p><div class="montant" style="font-size:34px;margin-top:4px">52 000 F</div></div>
+        <div class="btn or" style="width:auto;height:50px;padding:0 22px;font-size:16px">Payer</div>
+      </div>
+      <div style="height:8px;border-radius:4px;background:var(--sable);margin-top:16px;overflow:hidden"><div style="width:25%;height:100%;background:var(--or)"></div></div>
+      <p class="doux" style="font-size:13px;margin-top:8px">69 250 F payés sur 277 000 F</p>
+    </div>
+    <div class="liste" style="margin-top:12px">
+      <div class="ligne"><span>Livraison</span><span class="chev">›</span></div>
+      <div class="ligne"><span>Mes paiements</span><span class="chev">›</span></div>
+      <div class="ligne"><span>Autres demandes</span><span class="chev">›</span></div>
+    </div>
+  </div>
+  <div class="onglets">
+    <a><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10H3z"/></svg></span>Accueil</a>
+    <a><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></span>Moutons</a>
+    <a class="on"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></span>Mon mouton</a>
+    <a><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>Messages</a>
+  </div>
+</div></section>
+<section class="ecran" data-n="7" data-titre="7. Aujourd'hui"><div class="tel">
+  <div class="statut"><span>9:41</span><span>●●●</span></div>
+  <div class="haut"><span class="t" style="font-size:24px">Bonjour Moussa</span><span class="ecoute"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>Écouter</span></div>
+  <div class="corps">
+    <div class="carte-nuit" style="display:flex;justify-content:space-between;align-items:center">
+      <div><p class="doux" style="font-size:14px">Prochain argent · 10 février</p><div class="montant" style="font-size:36px;margin-top:6px">78 000 F</div></div>
+      <svg width="26" height="26" viewBox="0 0 24 24" style="color:var(--or)"><path d="M9 18l6-6-6-6"/></svg>
+    </div>
+    <p class="lab" style="margin:20px 0 10px;color:var(--doux)">À faire</p>
+    <div class="tache"><div class="mini" style="background-image:url('../photos/libres/belier-bergerie-1-600.webp')"></div><div class="txt"><b>Gaïndé est vendu</b><span>Toujours là ?</span></div><div class="act">Oui</div></div>
+    <div class="tache"><div class="mini" style="background-image:url('../photos/libres/balami-belier-1-600.webp')"></div><div class="txt"><b>Filmer Bayefall</b><span>Avant le 5 février</span></div><div class="act"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M23 7l-7 5 7 5z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg></div></section>
+<section class="ecran" data-n="8" data-titre="8. Photo"><div class="tel sombre">
+  <div class="statut" style="color:#fff"><span>9:41</span><span>●●●</span></div>
+  <div class="haut" style="color:#fff"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg><span style="font-weight:700">Photo 1 sur 3</span><span class="ecoute" style="background:#ffffff1f;color:#fff"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>Écouter</span></div>
+  <div style="flex:1;margin:0 12px;border-radius:28px;position:relative;overflow:hidden;background:url('../photos/libres/mouton-paturage-2.webp') center/cover">
+    <div style="position:absolute;inset:70px 26px 120px;border:2.5px solid rgba(233,211,160,.95);border-radius:26px"></div>
+    <p style="position:absolute;bottom:56px;left:0;right:0;text-align:center;color:#fff;font-family:Fr;font-weight:600;font-size:26px;text-shadow:0 2px 10px #000a">De côté, tout entier</p>
+  </div>
+  <div style="height:150px;display:flex;align-items:center;justify-content:space-around;flex:none">
+    <div style="width:54px;height:54px;border-radius:14px;background:#ffffff1f"></div>
+    <div style="width:86px;height:86px;border-radius:50%;border:4px solid var(--or-clair);display:flex;align-items:center;justify-content:center"><div style="width:68px;height:68px;border-radius:50%;background:#fff"></div></div>
+    <div style="width:54px;height:54px;border-radius:14px;background:#ffffff1f;display:flex;align-items:center;justify-content:center;color:#fff"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M23 7l-7 5 7 5z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg></div>
+  </div>
+</div></section>
+<section class="ecran" data-n="9" data-titre="9. La race"><div class="tel">
+  <div class="statut"><span>9:41</span><span>●●●</span></div>
+  <div class="haut"><div class="rond"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></div><span class="ecoute"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>Écouter</span></div>
+  <div class="prog"><i class="ok"></i><i class="ok"></i><i></i><i></i></div>
+  <div class="corps">
+    <h1>Quelle race ?</h1>
+    <div class="grille2">
+      <div class="img on"><div style="background-image:url('../photos/libres/belier-bergerie-1-600.webp')"></div><p>Touabire</p></div>
+      <div class="img"><div style="background-image:url('../photos/libres/balami-belier-1-600.webp')"></div><p>Balami</p></div>
+      <div class="img"><div style="background-image:url('../photos/libres/bali-bali-groupe-1-600.webp')"></div><p>Bali-bali</p></div>
+      <div class="img"><div style="background-image:url('../photos/libres/ladoum-brebis-1-600.webp')"></div><p>Ladoum</p></div>
+    </div>
+    <div class="choix" style="justify-content:center;margin-top:12px;font-weight:700">Je ne sais pas</div>
+  </div>
+  <div class="bas"><div class="btn">Continuer</div></section>
+<section class="ecran" data-n="10" data-titre="10. Le prix"><div class="tel">
+  <div class="statut"><span>9:41</span><span>●●●</span></div>
+  <div class="haut"><div class="rond"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></div><span class="ecoute"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>Écouter</span></div>
+  <div class="prog"><i class="ok"></i><i class="ok"></i><i class="ok"></i><i></i></div>
+  <div class="corps">
+    <h1 style="margin-bottom:12px">Votre prix</h1>
+    <div class="montant" style="font-size:54px">250 000 F</div>
+    <p style="font-weight:700;font-size:17px;margin-top:8px">deux cent cinquante mille</p>
+    <p class="doux" style="margin-top:6px">Conseillé pour ce mouton : 230 000 à 260 000 F</p>
+    <div class="pave"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>000</i><i>0</i><i style="font-family:Atk;font-size:20px">effacer</i></div>
+  </div>
+  <div class="bas"><div class="btn">Envoyer à Yaralma</div></section>
+<section class="ecran" data-n="11" data-titre="11. Mon argent"><div class="tel">
+  <div class="statut"><span>9:41</span><span>●●●</span></div>
+  <div class="haut"><span class="t" style="font-size:24px">Mon argent</span></div>
+  <div class="corps">
+    <div class="carte-nuit">
+      <p class="doux" style="font-size:14px">Prochain argent · 10 février</p>
+      <div class="montant" style="margin-top:6px">78 000 F</div>
+      <p class="doux" style="margin-top:10px">Sur Wave · 77 ••• •• 12</p>
+    </div>
+    <div class="liste" style="margin-top:14px">
+      <div class="ligne"><span>Déjà reçu</span><b>156 000 F</b></div>
+      <div class="ligne"><span>Gaïndé</span><span><b>78 000</b> <span class="doux">/ 250 000</span></span></div>
+      <div class="ligne"><span>Bayefall</span><span><b>0</b> <span class="doux">/ 240 000</span></span></div>
+    </div>
+    <p style="margin-top:16px"><span class="lien">Comment je suis payé ?</span></p>
+  </div>
+  <div class="onglets">
+    <a><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10H3z"/></svg></span>Aujourd'hui</a>
+    <a><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></span>Moutons</a>
+    <a class="on"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg></span>Argent</a>
+    <a><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span>Aide</a>
+  </div>
+</div></section>
+<section class="ecran" data-n="12" data-titre="12. Livreur : ma course"><div class="tel">
+  <div class="statut"><span>9:41</span><span>●●●</span></div>
+  <div class="haut"><span class="t" style="font-size:24px">Ma course</span><span class="puce-or" style="margin-left:auto">Aujourd'hui</span></div>
+  <div class="corps">
+    <div class="etapes">
+      <div class="ok"><span class="n"><svg width="16" height="16" viewBox="0 0 24 24" style="stroke-width:3"><path d="M20 6L9 17l-5-5"/></svg></span>Laissez-passer</div>
+      <div class="cur"><span class="n">2</span>Prendre Gaïndé à Thiès</div>
+      <div><span class="n">3</span>Le remettre à Dakar</div>
+    </div>
+    <div style="background:#fff;border-radius:22px;overflow:hidden;margin-top:10px;box-shadow:0 1px 2px rgba(22,17,14,.06)">
+      <div style="height:130px;background:linear-gradient(135deg,#e9e1d2,#d9ccb6);position:relative">
+        <svg width="390" height="130" viewBox="0 0 390 130" style="position:absolute;inset:0;stroke:#bfae92;stroke-width:6"><path d="M-10 100 C 80 60, 150 120, 230 70 S 360 40, 400 60"/></svg>
+        <div style="position:absolute;left:220px;top:52px;width:22px;height:22px;border-radius:50%;background:var(--nuit);border:4px solid #fff"></div>
+      </div>
+      <div style="padding:16px 18px">
+        <b style="font-size:18px">Bergerie de Moussa Diop</b>
+        <p class="doux" style="margin-top:4px">Route de Mbour, Thiès</p>
+        <div style="display:flex;gap:10px;margin-top:14px">
+          <div class="btn contour" style="height:48px;font-size:15px">Itinéraire</div>
+          <div class="btn contour" style="height:48px;font-size:15px">Appeler</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="bas"><div class="btn or"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>J'ai pris Gaïndé</div></section>
+<section class="ecran" data-n="13" data-titre="13. Votre code secret"><div class="tel">
+  <div class="statut"><span>9:41</span><span>●●●</span></div>
+  <div class="corps" style="text-align:center;padding-top:60px">
+    <div style="width:64px;height:64px;border-radius:50%;background:var(--sable);display:flex;align-items:center;justify-content:center;margin:0 auto"><svg width="30" height="30" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
+    <h1 style="margin:22px 0 8px">Votre code secret</h1>
+    <p class="doux">4 chiffres. Il remplace le code WhatsApp<br>et protège votre argent.</p>
+    <div style="display:flex;gap:18px;justify-content:center;margin:34px 0">
+      <i style="width:18px;height:18px;border-radius:50%;background:var(--nuit)"></i><i style="width:18px;height:18px;border-radius:50%;background:var(--nuit)"></i><i style="width:18px;height:18px;border-radius:50%;box-shadow:inset 0 0 0 2px #c9bfb3"></i><i style="width:18px;height:18px;border-radius:50%;box-shadow:inset 0 0 0 2px #c9bfb3"></i>
+    </div>
+    <div class="pave"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i style="background:none;box-shadow:none"><svg width="28" height="28" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-7 17M12 6a6 6 0 0 0-6 6c0 3 1 5 2 7M12 10a2 2 0 0 0-2 2c0 4 1 7 3 9M16 12c0 3-1 6-2 8M18 9a7 7 0 0 1 1 6"/></svg></i><i>0</i><i style="font-family:Atk;font-size:18px;background:none;box-shadow:none">effacer</i></div>
+  </div>
+  <div class="bas"><p style="text-align:center"><span class="lien">Plus tard</span></p></div>
+</div></section>
+<section class="ecran" data-n="14" data-titre="14. Nouveau téléphone"><div class="tel">
+  <div class="statut"><span>9:41</span><span>●●●</span></div>
+  <div class="corps" style="padding-top:40px">
+    <span class="puce-or">Nouveau téléphone</span>
+    <h1 style="margin-top:16px">Entrez votre<br>code secret</h1>
+    <div style="display:flex;gap:18px;margin:10px 0 30px">
+      <i style="width:18px;height:18px;border-radius:50%;box-shadow:inset 0 0 0 2px #c9bfb3"></i><i style="width:18px;height:18px;border-radius:50%;box-shadow:inset 0 0 0 2px #c9bfb3"></i><i style="width:18px;height:18px;border-radius:50%;box-shadow:inset 0 0 0 2px #c9bfb3"></i><i style="width:18px;height:18px;border-radius:50%;box-shadow:inset 0 0 0 2px #c9bfb3"></i>
+    </div>
+    <div style="background:#fff;border-radius:20px;padding:18px;box-shadow:0 1px 2px rgba(22,17,14,.06)">
+      <b>Code oublié ?</b>
+      <p class="doux" style="margin-top:6px">Vous voyez votre mouton et vous pouvez payer. Le reste s'ouvre dans 3 jours, ou plus tôt avec l'équipe.</p>
+    </div>
+  </div>
+  <div class="bas"><div class="btn contour">Continuer sans le code</div></section>
+<section class="ecran" data-n="15" data-titre="15. Le site, sur ordinateur"><div class="tel" style="background:#fff">
+  <div class="statut"><span>yaralma.sn</span><span></span></div>
+  <div class="corps" style="text-align:center;padding-top:40px">
+    <div style="font-family:Fr;font-weight:600;font-size:24px">Yaralma</div>
+    <h1 style="margin:30px 0 10px">Ouvrir mon compte</h1>
+    <p class="doux">Dans l'appli : Mon compte, puis<br><b style="color:var(--encre)">Scanner</b></p>
+    <div style="width:220px;height:220px;margin:30px auto;border-radius:24px;padding:18px;box-shadow:inset 0 0 0 1.5px var(--filet);background:
+      repeating-linear-gradient(90deg,#16110e 0 12px,transparent 12px 24px),repeating-linear-gradient(0deg,#16110e 0 12px,transparent 12px 20px);background-clip:content-box;background-blend-mode:multiply;opacity:.9"></div>
+    <p style="margin-top:6px"><span class="lien">Recevoir un code WhatsApp à la place</span></p>
+  </div>
+</div></section>
+<section class="ecran" data-n="16" data-titre="16. L'appli confirme"><div class="tel">
+  <div class="statut"><span>9:41</span><span>●●●</span></div>
+  <div class="corps" style="padding-top:70px;text-align:center">
+    <div style="width:72px;height:72px;border-radius:50%;background:var(--nuit);color:var(--or);display:flex;align-items:center;justify-content:center;margin:0 auto"><svg width="34" height="34" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+    <h1 style="margin:24px 0 10px">Ouvrir Yaralma<br>sur cet ordinateur ?</h1>
+    <p class="doux">Chrome · Dakar · à l'instant</p>
+    <p class="doux" style="margin-top:22px">Ce n'est pas vous ? Refusez.</p>
+  </div>
+  <div class="bas"><div class="btn or">Oui, avec mon empreinte</div><div class="btn contour" style="margin-top:10px">Refuser</div></section>
+<section class="ecran" data-n="17" data-titre="17. Mon compte"><div class="tel">
+  <div class="statut"><span>9:41</span><span>●●●</span></div>
+  <div class="haut"><span class="t" style="font-size:24px">Mon compte</span></div>
+  <div class="corps">
+    <div class="carte-nuit">
+      <div style="font-family:Fr;font-weight:600;font-size:26px">Awa Ndiaye</div>
+      <p class="doux" style="margin-top:6px">+221 77 123 45 67</p>
+      <div style="margin-top:14px;display:inline-block;background:rgba(200,161,78,.18);color:var(--or-clair);font-weight:800;letter-spacing:.06em;padding:6px 12px;border-radius:10px">YAR-C-4821</div>
+    </div>
+    <div class="liste" style="margin-top:14px">
+      <div class="ligne"><span>Scanner pour l'ordinateur</span><span class="chev">›</span></div>
+      <div class="ligne"><span>Code secret</span><span class="doux">activé ›</span></div>
+      <div class="ligne"><span>Mes appareils</span><span class="doux">2 ›</span></div>
+      <div class="ligne"><span>Courriel de secours</span><span class="doux">ajouter ›</span></div>
+      <div class="ligne"><span>Mes adresses</span><span class="chev">›</span></div>
+      <div class="ligne"><span>Changer de numéro</span><span class="chev">›</span></div>
+    </div>
+  </div>
+  <div class="onglets">
+    <a><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10H3z"/></svg></span>Accueil</a>
+    <a><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></span>Moutons</a>
+    <a><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></span>Mon mouton</a>
+    <a class="on"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></span>Compte</a>
+  </div>
+</div></section>
+<section class="ecran" data-n="18" data-titre="18. Je n'ai plus mon numéro"><div class="tel">
+  <div class="statut"><span>9:41</span><span>●●●</span></div>
+  <div class="haut"><div class="rond"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></div></div>
+  <div class="corps">
+    <h1>Retrouver<br>mon compte</h1>
+    <p class="lab">Votre ancien numéro, ou YAR-C</p>
+    <div class="champ actif">YAR-C-4821</div>
+    <p class="lab" style="margin-top:4px">Comment vous reconnaître ?</p>
+    <div class="choix on" style="margin-top:10px"><span><span class="radio"></span>Code par courriel</span></div>
+    <div class="choix"><span><span class="radio"></span>Photo de ma pièce</span></div>
+    <div class="choix"><span><span class="radio"></span>L'équipe m'appelle</span></div>
+  </div>
+  <div class="bas"><div class="btn">Continuer</div></section></div><button class="fleche" id="suiv" aria-label="Écran suivant">›</button></div>
+<p class="info" id="info"></p>
+<script>
+const P={achat:[1,2,3,4,13,5,6],compte:[17,16,14,18,15],eleveur:[7,8,9,10,11],livreur:[12]};
+let parcours="achat",i=0;
+const ecrans=[...document.querySelectorAll(".ecran")];
+function montre(){const n=P[parcours][i];ecrans.forEach(e=>e.classList.toggle("vu",+e.dataset.n===n));
+ const e=ecrans.find(e=>+e.dataset.n===n);document.getElementById("info").textContent=`${i+1} / ${P[parcours].length} · ${e.dataset.titre} · touchez un bouton pour avancer. Données fictives.`;
+ document.querySelectorAll("[data-parcours]").forEach(b=>b.classList.toggle("on",b.dataset.parcours===parcours));}
+function va(d){i=Math.max(0,Math.min(P[parcours].length-1,i+d));montre();}
+document.getElementById("prec").onclick=()=>va(-1);document.getElementById("suiv").onclick=()=>va(1);
+document.querySelectorAll("[data-parcours]").forEach(b=>b.onclick=()=>{parcours=b.dataset.parcours;i=0;montre();});
+document.addEventListener("keydown",e=>{if(e.key==="ArrowRight")va(1);if(e.key==="ArrowLeft")va(-1);});
+document.getElementById("cadre").addEventListener("click",e=>{
+ const c=e.target.closest(".choix,.img");if(c&&!c.closest(".bas")){c.parentElement.querySelectorAll(".choix,.img").forEach(x=>x.classList.remove("on"));c.classList.add("on");return;}
+ if(e.target.closest(".haut .rond")){va(-1);return;}
+ if(e.target.closest(".btn,.act,.ligne,.tache,.carte-nuit,.lien,.rond")){va(1);}
+});
+montre();
+</script></body></html>
