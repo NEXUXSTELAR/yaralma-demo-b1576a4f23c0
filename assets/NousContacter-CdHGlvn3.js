@@ -1,0 +1,1 @@
+export{t as PageContact}from"./NousContacter-DI67QY81.js";

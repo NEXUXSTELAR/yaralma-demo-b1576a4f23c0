@@ -1,1 +1,0 @@
-export{i as PagePiece}from"./PieceIdentite-BU8Q7Inr.js";

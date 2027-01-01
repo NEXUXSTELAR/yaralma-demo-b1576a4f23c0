@@ -1,1 +1,0 @@
-export{n as PageCompte}from"./Compte-Ceo0mdX9.js";

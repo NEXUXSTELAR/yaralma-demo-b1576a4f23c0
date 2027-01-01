@@ -1,0 +1,1 @@
+var e=e=>String(e??``).replace(/\D/g,``),t=e(void 0)||void 0,n=e(void 0)||void 0,r=t,i=(e,t)=>`https://wa.me/${e}?text=${encodeURIComponent(t)}`,a=e=>String(e??``).trim()||void 0,o=a(void 0)?{nom:a(void 0),rccm:a(void 0),ninea:a(void 0),adresse:a(void 0)}:void 0;export{i as a,r as i,t as n,o as r,n as t};

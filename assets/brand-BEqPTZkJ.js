@@ -1,0 +1,1 @@
+var e={nom:`Yaralma`,sens:`«\xA0élève-le pour moi\xA0», en wolof`,signature:`Votre mouton, payé petit à petit.`,signatureWolof:`Sa xar, ñu yaral la ko.`,cri:`Prêt à la date choisie.`,prefixe:`YAR`,zone:`Tout le Sénégal`,domaine:`yaralma.sn`,appEleveur:`Yaralma Pro`,offreEntreprises:`Yaralma Entreprises`};export{e as t};
