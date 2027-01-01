@@ -1,0 +1,1 @@
+export{i as PagePiece}from"./PieceIdentite-BVJRN0kb.js";
